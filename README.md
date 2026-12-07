@@ -48,7 +48,7 @@ Tooling is managed with [mise](https://mise.jdx.dev/getting-started.html):
 mise install
 mise run build
 mise run check
-mise run fmt
+mise run fix
 ```
 
 `arkfield.css` is the only stylesheet to maintain; `mise run build` generates `theme.css` from it and the fonts in `fonts/` (embedded as base64), so there is no need to edit `theme.css` by hand.
