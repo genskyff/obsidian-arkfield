@@ -8,7 +8,7 @@
 
 - The active tab in the Settings sidebar is now shaded with the same gray tint as active items in the file list and outline, instead of keeping the paper background that made it hard to distinguish on desktop ([8e28313](https://github.com/genskyff/obsidian-arkfield/commit/8e28313)).
 
-## [1.0.0](https://github.com/genskyff/obsidian-arkfield/releases/tag/1.0.0) - 2026-10-09
+## [1.0.0] - 2026-10-09
 
 ### Added
 
