@@ -99,6 +99,7 @@ body {
   --scrollbar-radius: 0;
   --nav-item-radius: 0;
   --footnote-radius: 0;
+  --footnote-ref-radius: 0;
   --metadata-property-radius: var(--ark-radius);
   --metadata-property-radius-hover: var(--ark-radius);
   --metadata-property-radius-focus: var(--ark-radius);
@@ -111,8 +112,10 @@ body {
   --callout-border-opacity: 1;
   --callout-padding: calc(var(--ark-unit) * 0.8) var(--ark-unit);
   --callout-title-size: 0.875em;
+  --callout-content-indent: 0;
   --callout-blend-mode: normal;
   --code-border-width: 1px;
+  --code-inline-border-width: 1px;
   --list-spacing: calc(var(--ark-unit) * 0.28);
   --list-bullet-size: 0.32em;
   --checklist-done-decoration: none;
@@ -431,6 +434,11 @@ body {
   --ark-heading-gap: var(--p-spacing);
 }
 
+/* Obsidian drops that padding when only an empty line separates two headings. */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header + .HyperMD-empty-line + .HyperMD-header {
+  --ark-heading-gap: 0px;
+}
+
 .markdown-rendered h1,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1,
 .inline-title:not([data-level]) {
@@ -584,13 +592,28 @@ body {
  * quoted spans keep the neutral rule too.
  */
 .markdown-rendered :not(pre) > code,
-.markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-quote) {
+.markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-quote),
+.markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-quote) + .cm-formatting.cm-inline-code {
   border-color: var(--ark-ink);
   border-bottom-width: 2px;
 }
 
 .markdown-rendered :not(pre) > code {
   padding: 0.1em 0.35em;
+}
+
+/* While one inline code is being edited, Obsidian also strips the sides of the later ones on that line. */
+.markdown-source-view.mod-cm6 .cm-formatting.cm-inline-code ~ .cm-widgetBuffer + .cm-inline-code {
+  padding-inline: 0.3em;
+  border-inline: 1px solid var(--ark-rule);
+  border-radius: var(--ark-radius);
+}
+
+.markdown-source-view.mod-cm6
+  .cm-formatting.cm-inline-code
+  ~ .cm-widgetBuffer
+  + .cm-inline-code:not(.cm-quote) {
+  border-inline-color: var(--ark-ink);
 }
 
 .markdown-rendered a:not(.tag, .footnote-link),
@@ -622,6 +645,7 @@ a.tag,
 
 .callout {
   --ark-callout-surface: color-mix(in srgb, var(--callout-color) 8%, var(--ark-paper));
+  margin-block: 1em;
   background-color: var(--ark-callout-surface);
   color: var(--ark-ink);
 }
@@ -696,6 +720,7 @@ a.tag,
 }
 
 .callout-title {
+  gap: var(--size-4-1);
   align-items: center;
   font-family: var(--ark-font-tech);
   letter-spacing: 0.04em;
@@ -906,7 +931,8 @@ input[type="checkbox"]:checked:hover {
   border: 1px solid var(--ark-rule);
 }
 
-.markdown-rendered :is(video, iframe) {
+/* On desktop, Obsidian swaps iframes that load web pages for .webview-frame. */
+.markdown-rendered :is(video, iframe, .webview-frame) {
   border: 1px solid var(--ark-rule);
 }
 
