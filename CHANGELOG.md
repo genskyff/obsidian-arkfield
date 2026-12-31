@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [1.0.2](https://github.com/genskyff/obsidian-arkfield/releases/tag/1.0.2) - 2027-01-01
+
+### Fixed
+
+- The original look is back on Obsidian 1.16, which styled several elements differently ([f6864d3](https://github.com/genskyff/obsidian-arkfield/commit/f6864d3)).
+- Inline code has a full ink border again instead of just the bottom edge. In Live Preview, the border also stays complete on the line you are editing.
+- Callout text lines up with the icon again instead of the title, with the original spacing after the icon and between callouts.
+- Footnote references have square corners again instead of round ones.
+- In Live Preview, a heading directly below another heading has its full side bar again, and the square marker lines up with the text.
+- Web pages embedded in Reading view have their thin border again.
+
 ## [1.0.1](https://github.com/genskyff/obsidian-arkfield/releases/tag/1.0.1) - 2026-10-09
 
 ### Fixed
