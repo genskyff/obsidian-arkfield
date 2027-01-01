@@ -374,8 +374,8 @@ body {
   --tooltip-background: var(--ark-ink);
   --tooltip-color: var(--ark-paper);
   --tooltip-shadow: none;
-  --notice-background: var(--ark-ink);
-  --notice-color: var(--ark-paper);
+  --notice-background: var(--ark-paper);
+  --notice-color: var(--ark-ink);
   --notice-shadow: var(--ark-hard-shadow);
 
   --scrollbar-thumb-bg: color-mix(in srgb, var(--ark-scrollbar) 55%, transparent);
@@ -1048,9 +1048,27 @@ button.mod-cta {
 }
 
 .notice {
+  border: 1px solid var(--ark-ink);
   box-shadow:
     inset 3px 0 var(--ark-signal),
     var(--notice-shadow);
+}
+
+/* Phones keep Obsidian's pill without the bar, but a paper pill needs the ink outline. */
+.is-phone .notice {
+  border-color: var(--ark-ink);
+}
+
+/* The accent is ink, so color alone cannot tell the action from the message. */
+.notice-cta {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Obsidian hardcodes a dark track because its own notices are black. */
+.theme-light .notice progress[value]::-webkit-progress-bar {
+  background-color: var(--background-secondary);
+  box-shadow: inset 0 0 0 1px var(--background-modifier-border);
 }
 
 .popover.hover-popover {
