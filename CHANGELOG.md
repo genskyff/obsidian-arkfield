@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.3](https://github.com/genskyff/obsidian-arkfield/releases/tag/1.0.3) - 2027-01-01
+
+### Fixed
+
+- Notices, such as the ones shown while plugins and themes update, are now dark text on a light panel instead of light text on a black one. On black, success messages were hard to read, and actions and progress bars were almost invisible ([42d875a](https://github.com/genskyff/obsidian-arkfield/commit/42d875a)).
+- In dark mode, notices are now light text on a dark panel instead of dark text on a light one ([42d875a](https://github.com/genskyff/obsidian-arkfield/commit/42d875a)).
+- The action in a notice is underlined, so you can tell it from the message ([42d875a](https://github.com/genskyff/obsidian-arkfield/commit/42d875a)).
+
 ## [1.0.2](https://github.com/genskyff/obsidian-arkfield/releases/tag/1.0.2) - 2027-01-01
 
 ### Fixed
