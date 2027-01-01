@@ -1,7 +1,5 @@
 # Changelog
 
-## [Unreleased]
-
 ## [1.0.2](https://github.com/genskyff/obsidian-arkfield/releases/tag/1.0.2) - 2027-01-01
 
 ### Fixed
